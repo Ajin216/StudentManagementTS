@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const adminController_1 = require("./controllers/adminController");
+const taskManager_1 = require("./taskManager");
+const router = (0, express_1.Router)();
+const userService = new taskManager_1.UserServices();
+const adminController = new adminController_1.AdminController(userService);
+router.get('/', adminController.loadHome);
+router.get('/users/:id', adminController.userDetail);
+router.post('/users', adminController.addUser);
+router.put('/users/:id', adminController.updateUser);
+router.delete('/users/:id', adminController.deleteUser);
+exports.default = router;
